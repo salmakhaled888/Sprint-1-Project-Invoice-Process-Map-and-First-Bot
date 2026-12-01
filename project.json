@@ -7,8 +7,7 @@
     "Autossential.Workbook.Activities": "[1.4.0]",
     "UiPath.GSuite.Activities": "[3.12.10]",
     "UiPath.MicrosoftOffice365.Activities": "[3.12.11]",
-    "UiPath.System.Activities": "[26.10.1]",
-    "UiPath.UIAutomation.Activities": "[26.10.10]"
+    "UiPath.System.Activities": "[24.10.9]"
   },
   "webServices": [],
   "entitiesStores": [],
