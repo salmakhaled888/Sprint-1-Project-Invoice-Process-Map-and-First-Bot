@@ -1,5 +1,7 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="ApplyRules" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
+    <x:Property Name="in_Tolerance" Type="InArgument(x:Double)" />
+    <x:Property Name="in_ApprovedVendors" Type="InArgument(s:String[])" />
     <x:Property Name="out_Reason" Type="OutArgument(x:String)" />
     <x:Property Name="out_Status" Type="OutArgument(x:String)" />
     <x:Property Name="in_POTotal" Type="InArgument(x:Double)" />
@@ -94,16 +96,13 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ApplyRules" sap:VirtualizedContainerService.HintSize="888.4000000000001,2321.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
-    <Sequence.Variables>
-      <Variable x:TypeArguments="s:String[]" Default="[{&quot;Nile Paper&quot;, &quot;Cairo Office Supplies&quot;, &quot;Delta Packaging&quot;}]" Name="approvedVendors" />
-    </Sequence.Variables>
+  <Sequence DisplayName="ApplyRules" sap:VirtualizedContainerService.HintSize="888.4000000000001,2335.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If sap2010:Annotation.AnnotationText="&quot;BR-01: missing PO&quot;" Condition="[String.IsNullOrWhiteSpace(in_PONumber)]" sap:VirtualizedContainerService.HintSize="521.6,2298.4" sap2010:WorkflowViewState.IdRef="If_1">
+    <If sap2010:Annotation.AnnotationText="&quot;BR-01: missing PO&quot;" Condition="[String.IsNullOrWhiteSpace(in_PONumber)]" sap:VirtualizedContainerService.HintSize="521.6,2312" sap2010:WorkflowViewState.IdRef="If_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -137,13 +136,13 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="520,1705.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="520,1719.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <If sap2010:Annotation.AnnotationText="&quot;BR-02: unknown vendor&quot;" Condition="[Not approvedVendors.Contains(in_Vendor.Trim)]" sap:VirtualizedContainerService.HintSize="486.4,1645.6" sap2010:WorkflowViewState.IdRef="If_4">
+          <If sap2010:Annotation.AnnotationText="&quot;BR-02: unknown vendor&quot;" Condition="[Not in_ApprovedVendors.Contains(in_Vendor.Trim)]" sap:VirtualizedContainerService.HintSize="486.4,1659.2" sap2010:WorkflowViewState.IdRef="If_4">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -175,13 +174,13 @@
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484.8,1052.8" sap2010:WorkflowViewState.IdRef="Sequence_10">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484.8,1066.4" sap2010:WorkflowViewState.IdRef="Sequence_10">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <If sap2010:Annotation.AnnotationText="&quot;BR-03: amount &gt; 2%&quot;" Condition="[Math.Abs(in_InvoiceTotal - in_POTotal) * 100 &gt; 2 * in_POTotal]" sap:VirtualizedContainerService.HintSize="451.2,992.8" sap2010:WorkflowViewState.IdRef="If_6">
+                <If sap2010:Annotation.AnnotationText="&quot;BR-03: |InvoiceTotal − POTotal| &gt; Tolerance × POTotal (Tolerance from Config)&quot;" Condition="[Math.Abs(CDec(in_InvoiceTotal) - CDec(in_POTotal)) &gt; CDec(in_Tolerance) * CDec(in_POTotal)]" sap:VirtualizedContainerService.HintSize="451.2,1006.4" sap2010:WorkflowViewState.IdRef="If_6">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
