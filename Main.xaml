@@ -68,6 +68,7 @@
       <x:String>System.Linq.Expressions</x:String>
       <x:String>UiPath.DataTableUtilities</x:String>
       <x:String>System.Numerics</x:String>
+      <x:String>Autossential.Activities</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -132,16 +133,22 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>Autossential.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1169,2671" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1210,3294" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:String" Name="reason" />
-      <Variable x:TypeArguments="x:String" Name="status" />
-      <Variable x:TypeArguments="x:Double" Name="poTotal" />
-      <Variable x:TypeArguments="x:Double" Name="invoiceTotal" />
-      <Variable x:TypeArguments="x:String" Name="poNumber" />
-      <Variable x:TypeArguments="x:String" Name="vendor" />
+      <Variable x:TypeArguments="x:Int32" Name="holdCount">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+        </Variable.Default>
+      </Variable>
+      <Variable x:TypeArguments="x:Int32" Name="readyCount">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+        </Variable.Default>
+      </Variable>
       <Variable x:TypeArguments="sd:DataTable" Name="invoices" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
@@ -162,7 +169,7 @@
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <awa:ReadRange Range="{x:Null}" DisplayName="Read Range" HasHeaders="True" HeaderRows="1" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="ReadRange_1" Result="[invoices]" RowsPerRecord="1" SheetName="invoices" />
+            <awa:ReadRange Range="{x:Null}" DisplayName="Read Range" HasHeaders="True" HeaderRows="1" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="ReadRange_1" Result="[invoices]" RowsPerRecord="1" SheetName="Invoices" />
           </Sequence>
         </ActivityAction>
       </awa:WorkbookScope.Body>
@@ -172,13 +179,6 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </awa:WorkbookScope>
-    <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" sap2010:Annotation.AnnotationText="Add Reason Column" ColumnName="Reason" DataTable="[invoices]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="514,252" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1">
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </ui:AddDataColumn>
     <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" sap2010:Annotation.AnnotationText="Add Status Column" ColumnName="Status" DataTable="[invoices]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="514,252" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -186,13 +186,28 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:AddDataColumn>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Read Each Row In Invoices DataTable" DataTable="[invoices]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="514,1145" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+    <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" sap2010:Annotation.AnnotationText="Add Reason Column" ColumnName="Reason" DataTable="[invoices]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="514,252" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:AddDataColumn>
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Read Each Row In Invoices DataTable" DataTable="[invoices]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="514,1768" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,932" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,1555" sap2010:WorkflowViewState.IdRef="Sequence_5">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="vendor" />
+              <Variable x:TypeArguments="x:String" Name="poNumber" />
+              <Variable x:TypeArguments="x:String" Name="reason" />
+              <Variable x:TypeArguments="x:String" Name="status" />
+              <Variable x:TypeArguments="x:Double" Name="poTotal" />
+              <Variable x:TypeArguments="x:Double" Name="invoiceTotal" />
+            </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -241,11 +256,11 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:MultipleAssign>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ApplyRules - Invoke Workflow File (ApplyRules.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ApplyRules.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ApplyRules - Invoke Workflow File (ApplyRules.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ApplyRules.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <OutArgument x:TypeArguments="x:String" x:Key="out_Reason">[reason]</OutArgument>
                 <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[status]</OutArgument>
-                <InArgument x:TypeArguments="x:Double" x:Key="in_POTotal">[If(String.IsNullOrWhiteSpace(CurrentRow("POTotal").ToString), 0, CDbl(CurrentRow("POTotal")))]</InArgument>
+                <InArgument x:TypeArguments="x:Double" x:Key="in_POTotal">[poTotal]</InArgument>
                 <InArgument x:TypeArguments="x:Double" x:Key="in_InvoiceTotal">[invoiceTotal]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Vendor">[vendor]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_PONumber">[poNumber]</InArgument>
@@ -259,7 +274,7 @@
                       <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
                     </ui:AssignOperation.To>
                     <ui:AssignOperation.Value>
-                      <InArgument x:TypeArguments="x:Object">[status]</InArgument>
+                      <InArgument x:TypeArguments="x:String">[status]</InArgument>
                     </ui:AssignOperation.Value>
                   </ui:AssignOperation>
                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
@@ -267,7 +282,7 @@
                       <OutArgument x:TypeArguments="x:Object">[CurrentRow("Reason")]</OutArgument>
                     </ui:AssignOperation.To>
                     <ui:AssignOperation.Value>
-                      <InArgument x:TypeArguments="x:Object">[reason]</InArgument>
+                      <InArgument x:TypeArguments="x:String">[reason]</InArgument>
                     </ui:AssignOperation.Value>
                   </ui:AssignOperation>
                 </scg:List>
@@ -278,7 +293,44 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:MultipleAssign>
-            <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message With Each Invoice and It's Status/Reason" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478,211" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[$&quot;{CurrentRow(&quot;InvoiceNo&quot;).ToString } :  {status}  - {reason}&quot;]">
+            <If Condition="[status = &quot;HOLD&quot;]" sap:VirtualizedContainerService.HintSize="478,623" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[holdCount]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[holdCount + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[readyCount]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[readyCount + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Else>
+            </If>
+            <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message With Each Invoice and It's Status/Reason" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478,211" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[$&quot;{CurrentRow(&quot;InvoiceNo&quot;).ToString} : {status}{If(String.IsNullOrEmpty(reason), &quot;&quot;, &quot; - &quot; &amp; reason)}&quot;]">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -294,7 +346,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachRow>
-    <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message with Total Invoices" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="514,206" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[$&quot;Processed {invoices.RowCount.toString} invoices&quot;]">
+    <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message with Total Invoices" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="514,206" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[$&quot;Processed {invoices.Rows.Count} invoices – READY {readyCount}, HOLD {holdCount}&quot;]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>

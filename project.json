@@ -4,6 +4,7 @@
   "description": "Blank Process",
   "main": "Main.xaml",
   "dependencies": {
+    "Autossential.Activities": "[4.0.11]",
     "Autossential.Workbook.Activities": "[1.4.0]",
     "UiPath.GSuite.Activities": "[3.12.10]",
     "UiPath.MicrosoftOffice365.Activities": "[3.12.11]",
