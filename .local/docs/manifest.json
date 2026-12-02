@@ -1,3 +1,4 @@
 {
-  "UiPath.System.Activities": "26.10.1"
+  "UiPath.GSuite.Activities": "3.12.10",
+  "UiPath.MicrosoftOffice365.Activities": "3.12.11"
 }
