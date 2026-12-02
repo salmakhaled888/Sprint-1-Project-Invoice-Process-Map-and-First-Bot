@@ -94,7 +94,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ApplyRules" sap:VirtualizedContainerService.HintSize="1005.9999999999999,2321.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ApplyRules" sap:VirtualizedContainerService.HintSize="888.4000000000001,2321.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="s:String[]" Default="[{&quot;Nile Paper&quot;, &quot;Cairo Office Supplies&quot;, &quot;Delta Packaging&quot;}]" Name="approvedVendors" />
     </Sequence.Variables>
@@ -123,7 +123,7 @@
               <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:String">["Hold"]</InArgument>
+              <InArgument x:TypeArguments="x:String">["HOLD"]</InArgument>
             </Assign.Value>
           </Assign>
           <Assign sap:VirtualizedContainerService.HintSize="486.4,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
@@ -161,7 +161,7 @@
                     <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:String">["Hold"]</InArgument>
+                    <InArgument x:TypeArguments="x:String">["HOLD"]</InArgument>
                   </Assign.Value>
                 </Assign>
                 <Assign sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="Assign_12">
@@ -199,7 +199,7 @@
                           <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
                         </Assign.To>
                         <Assign.Value>
-                          <InArgument x:TypeArguments="x:String">["Hold"]</InArgument>
+                          <InArgument x:TypeArguments="x:String">["HOLD"]</InArgument>
                         </Assign.Value>
                       </Assign>
                       <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_20">
@@ -224,7 +224,7 @@
                           <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
                         </Assign.To>
                         <Assign.Value>
-                          <InArgument x:TypeArguments="x:String">["Ready"]</InArgument>
+                          <InArgument x:TypeArguments="x:String">["READY"]</InArgument>
                         </Assign.Value>
                       </Assign>
                       <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_22">
