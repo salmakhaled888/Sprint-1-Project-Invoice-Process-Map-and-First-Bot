@@ -1,9 +1,8 @@
-
-################################################################################
-# Added by UiPath Studio
-# Prevent caching and local artifacts from being committed
-################################################################################
-.local
-################################################################################
-# End of UiPath Studio common ignores
-################################################################################
+# UiPath Studio generated folders (recreated automatically)
+.local/
+.objects/
+.entities/
+.templates/
+.tmh/
+.project/
+.settings/
