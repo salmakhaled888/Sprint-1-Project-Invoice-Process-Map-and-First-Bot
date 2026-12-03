@@ -147,7 +147,7 @@
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="853.2,6056" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1217,6410" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Double" Name="tolerance" />
       <Variable x:TypeArguments="s:String[]" Name="approvedVendors" />
@@ -162,19 +162,19 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <awa:WorkbookScope Password="{x:Null}" SheetNames="{x:Null}" sap2010:Annotation.AnnotationText="Read Config.xlsx Settings sheet into configTable" DisplayName="Use Workbook" sap:VirtualizedContainerService.HintSize="513.6,336" sap2010:WorkflowViewState.IdRef="WorkbookScope_3" WorkbookPath="Data\Config.xlsx">
+    <awa:WorkbookScope Password="{x:Null}" SheetNames="{x:Null}" sap2010:Annotation.AnnotationText="Read Config.xlsx Settings sheet into configTable" DisplayName="Open Config.xlsx" sap:VirtualizedContainerService.HintSize="514,337" sap2010:WorkflowViewState.IdRef="WorkbookScope_3" WorkbookPath="Data\Config.xlsx">
       <awa:WorkbookScope.Body>
         <ActivityAction x:TypeArguments="awac:IWorkbookProcessor">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="awac:IWorkbookProcessor" Name="WorkbookScope" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_11">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <awa:ReadRange Range="{x:Null}" DisplayName="Read Range" HasHeaders="True" HeaderRows="1" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="ReadRange_2" Result="[configTable]" RowsPerRecord="1" SheetName="Settings" />
+            <awa:ReadRange Range="{x:Null}" DisplayName="Read &quot;Setting&quot; Sheet" HasHeaders="True" HeaderRows="1" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="ReadRange_2" Result="[configTable]" RowsPerRecord="1" SheetName="Settings" />
           </Sequence>
         </ActivityAction>
       </awa:WorkbookScope.Body>
@@ -184,19 +184,19 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </awa:WorkbookScope>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Load each setting (Name → Value) into the config dictionary" DataTable="[configTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="513.6,438.4" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Load each setting (Name → Value) into the config dictionary" DataTable="[configTable]" DisplayName="Loop on Each Row in &quot;Settings&quot; Sheet" sap:VirtualizedContainerService.HintSize="514,439" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_12">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign DisplayName="Save Data from &quot;Settings&quot; Sheet in a Dictionary" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_3">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:Object">[config(CurrentRow("Name").ToString.Trim)]</OutArgument>
               </Assign.To>
@@ -213,7 +213,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachRow>
-    <ui:MultipleAssign sap2010:Annotation.AnnotationText="Read approved vendors and tolerance from config" DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="513.6,211.2" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+    <ui:MultipleAssign sap2010:Annotation.AnnotationText="Read approved vendors and tolerance from config" DisplayName="Assign Values From Config to Variables" sap:VirtualizedContainerService.HintSize="514,211" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
@@ -240,26 +240,26 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:MultipleAssign>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="513.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Config loaded: &quot; &amp; config.Count.ToString &amp; &quot; settings&quot;]" />
-    <If sap2010:Annotation.AnnotationText="SE-02: stop if the input file is missing" Condition="[Not System.IO.File.Exists(config(&quot;InputFile&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="513.6,574.4" sap2010:WorkflowViewState.IdRef="If_2">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;Config loaded: &quot; &amp; config.Count.ToString &amp; &quot; settings&quot;]" />
+    <If sap2010:Annotation.AnnotationText="SE-02: stop if the input file is missing" Condition="[Not System.IO.File.Exists(config(&quot;InputFile&quot;).ToString)]" DisplayName="SE-02:  Check File is Missing" sap:VirtualizedContainerService.HintSize="514,576" sap2010:WorkflowViewState.IdRef="If_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,348" sap2010:WorkflowViewState.IdRef="Sequence_13">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,349" sap2010:WorkflowViewState.IdRef="Sequence_13">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;SE-02: Input file not found: &quot; &amp; config(&quot;InputFile&quot;).ToString &amp; &quot;. Ahmed: put the correct file in the folder and run again.&quot;]" />
-          <Throw Exception="[New System.IO.FileNotFoundException(&quot;SE-02: Input file not found: &quot; &amp; config(&quot;InputFile&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;SE-02: Input file not found: &quot; &amp; config(&quot;InputFile&quot;).ToString &amp; &quot;. Ahmed: put the correct file in the folder and run again.&quot;]" />
+          <Throw Exception="[New System.IO.FileNotFoundException(&quot;SE-02: Input file not found: &quot; &amp; config(&quot;InputFile&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_14">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_14">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -268,25 +268,25 @@
         </Sequence>
       </If.Else>
     </If>
-    <If sap2010:Annotation.AnnotationText="SE-01: stop if the input file is empty/broken. If the file is locked or corrupted, Read Invoices.xlsx fails on its own and stops the bot with the error." Condition="[New System.IO.FileInfo(config(&quot;InputFile&quot;).ToString).Length = 0]" sap:VirtualizedContainerService.HintSize="513.6,604" sap2010:WorkflowViewState.IdRef="If_3">
+    <If sap2010:Annotation.AnnotationText="SE-01: stop if the input file is empty/broken. If the file is locked or corrupted, Read Invoices.xlsx fails on its own and stops the bot with the error." Condition="[New System.IO.FileInfo(config(&quot;InputFile&quot;).ToString).Length = 0]" DisplayName="SE-01: Check File is Empty/Broken, Locked/Corrupted" sap:VirtualizedContainerService.HintSize="514,606" sap2010:WorkflowViewState.IdRef="If_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,348" sap2010:WorkflowViewState.IdRef="Sequence_15">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,349" sap2010:WorkflowViewState.IdRef="Sequence_15">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;SE-01: Input file is empty or broken. Ahmed: replace the file and run again.&quot;]" />
-          <Throw Exception="[New System.IO.IOException(&quot;SE-01: Input file cannot be opened: &quot; &amp; config(&quot;InputFile&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[&quot;SE-01: Input file is empty or broken. Ahmed: replace the file and run again.&quot;]" />
+          <Throw Exception="[New System.IO.IOException(&quot;SE-01: Input file cannot be opened: &quot; &amp; config(&quot;InputFile&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_16">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_16">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -295,20 +295,20 @@
         </Sequence>
       </If.Else>
     </If>
-    <awa:WorkbookScope Password="{x:Null}" SheetNames="{x:Null}" sap2010:Annotation.AnnotationText="Read Invoices.xlsx" DisplayName="Use Workbook" sap:VirtualizedContainerService.HintSize="513.6,367.2" sap2010:WorkflowViewState.IdRef="WorkbookScope_1" WorkbookPath="[config(&quot;InputFile&quot;).ToString]">
+    <awa:WorkbookScope Password="{x:Null}" SheetNames="{x:Null}" sap2010:Annotation.AnnotationText="Read Invoices.xlsx" DisplayName="Open &quot;Invoices&quot; Sheet in Invoices.xlsx" sap:VirtualizedContainerService.HintSize="514,368" sap2010:WorkflowViewState.IdRef="WorkbookScope_1" WorkbookPath="[config(&quot;InputFile&quot;).ToString]">
       <awa:WorkbookScope.Body>
         <ActivityAction x:TypeArguments="awac:IWorkbookProcessor">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="awac:IWorkbookProcessor" Name="WorkbookScope" />
           </ActivityAction.Argument>
-          <Sequence sap2010:Annotation.AnnotationText="Read Invoices Sheet, and Save the Data in Invoices DataTable Variable" DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,204.8" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence sap2010:Annotation.AnnotationText="Read Invoices Sheet, and Save the Data in Invoices DataTable Variable" DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,205" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <awa:ReadRange Range="{x:Null}" DisplayName="Read Range" HasHeaders="True" HeaderRows="1" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="ReadRange_1" Result="[invoices]" RowsPerRecord="1" SheetName="Invoices" />
+            <awa:ReadRange Range="{x:Null}" DisplayName="Read &quot;Invoices&quot; Sheet" HasHeaders="True" HeaderRows="1" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="ReadRange_1" Result="[invoices]" RowsPerRecord="1" SheetName="Invoices" />
           </Sequence>
         </ActivityAction>
       </awa:WorkbookScope.Body>
@@ -318,55 +318,54 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </awa:WorkbookScope>
-    <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" sap2010:Annotation.AnnotationText="Add Status Column" ColumnName="Status" DataTable="[invoices]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="513.6,88" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2">
+    <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" sap2010:Annotation.AnnotationText="" ColumnName="Status" DataTable="[invoices]" DisplayName="Add Status Column" sap:VirtualizedContainerService.HintSize="514,252" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:AddDataColumn>
-    <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" sap2010:Annotation.AnnotationText="Add Reason Column" ColumnName="Reason" DataTable="[invoices]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="513.6,88" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1">
+    <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Reason" DataTable="[invoices]" DisplayName="Add Reason Column" sap:VirtualizedContainerService.HintSize="514,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:AddDataColumn>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each columnName" sap:VirtualizedContainerService.HintSize="513.6,756" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[New String() {&quot;InvoiceNo&quot;, &quot;Vendor&quot;, &quot;PONumber&quot;, &quot;InvoiceTotal&quot;, &quot;POTotal&quot;}]">
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Loop on Column Names" sap:VirtualizedContainerService.HintSize="514,758" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[New String() {&quot;InvoiceNo&quot;, &quot;Vendor&quot;, &quot;PONumber&quot;, &quot;InvoiceTotal&quot;, &quot;POTotal&quot;}]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:String" Name="columnName" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484.8,625.6" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,627" sap2010:WorkflowViewState.IdRef="Sequence_17">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If sap2010:Annotation.AnnotationText="SE-03: stop if a required column is missing" Condition="[Not invoices.Columns.Contains(columnName)]" sap:VirtualizedContainerService.HintSize="451.2,565.6" sap2010:WorkflowViewState.IdRef="If_4">
+            <If sap2010:Annotation.AnnotationText="SE-03: stop if a required column is missing" Condition="[Not invoices.Columns.Contains(columnName)]" DisplayName="SE-03: Check a Missing Column" sap:VirtualizedContainerService.HintSize="452,567" sap2010:WorkflowViewState.IdRef="If_4">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,348" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,349" sap2010:WorkflowViewState.IdRef="Sequence_18">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[&quot;SE-03: Required column missing: &quot; &amp; columnName &amp; &quot;. Ahmed: fix the file and run again.&quot;]" />
-                  <Throw Exception="[New System.IO.InvalidDataException(&quot;SE-03: Required column missing in input file: &quot; &amp; columnName)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[&quot;SE-03: Required column missing: &quot; &amp; columnName &amp; &quot;. Ahmed: fix the file and run again.&quot;]" />
+                  <Throw Exception="[New System.IO.InvalidDataException(&quot;SE-03: Required column missing in input file: &quot; &amp; columnName)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_19">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -379,13 +378,13 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Read Each Row In Invoices DataTable" DataTable="[invoices]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="513.6,1765.6" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Read Each Row In Invoices DataTable" DataTable="[invoices]" DisplayName="Loop on Invoices DataTable Rows" sap:VirtualizedContainerService.HintSize="514,1813" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,1552.8" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="512,1600" sap2010:WorkflowViewState.IdRef="Sequence_5">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="vendor" />
               <Variable x:TypeArguments="x:String" Name="poNumber" />
@@ -399,7 +398,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Assign Each Cell In a Row to a Variable" DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,273.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Assign Each Cell In a Row to a Variable" DisplayName="Assign Values from Invoices DataTable to Variables" sap:VirtualizedContainerService.HintSize="478,273" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -442,7 +441,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:MultipleAssign>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ApplyRules - Invoke Workflow File (ApplyRules.xaml)" sap:VirtualizedContainerService.HintSize="478.4,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ApplyRules.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Apply BR-01, BR-02 &amp; BR-03" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ApplyRules.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:Double" x:Key="in_Tolerance">[tolerance]</InArgument>
                 <InArgument x:TypeArguments="s:String[]" x:Key="in_ApprovedVendors">[approvedVendors]</InArgument>
@@ -454,7 +453,7 @@
                 <InArgument x:TypeArguments="x:String" x:Key="in_PONumber">[poNumber]</InArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
-            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Save Status and Reason Values In Invoices DataTable" DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.4,211.2" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Save Status and Reason Values In Invoices DataTable" DisplayName="Assign Status and Reason to Variables" sap:VirtualizedContainerService.HintSize="478,211" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
@@ -481,15 +480,20 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:MultipleAssign>
-            <If Condition="[status = &quot;HOLD&quot;]" sap:VirtualizedContainerService.HintSize="478.4,621.6" sap2010:WorkflowViewState.IdRef="If_1">
+            <If sap2010:Annotation.AnnotationText="This condition checks the status of each row to calculate how many rows with HOLD status and how many rows with READY status." Condition="[status = &quot;HOLD&quot;]" DisplayName="Check Status" sap:VirtualizedContainerService.HintSize="478,668" sap2010:WorkflowViewState.IdRef="If_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_9">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+                  <Assign DisplayName="Count &quot;HOLD&quot; Status" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_1">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Int32">[holdCount]</OutArgument>
                     </Assign.To>
@@ -500,14 +504,14 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_10">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign DisplayName="Count &quot;READY&quot; Status" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_2">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Int32">[readyCount]</OutArgument>
                     </Assign.To>
@@ -518,7 +522,7 @@
                 </Sequence>
               </If.Else>
             </If>
-            <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message With Each Invoice and It's Status/Reason" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478.4,210.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[$&quot;{CurrentRow(&quot;InvoiceNo&quot;).ToString} : {status}{If(String.IsNullOrEmpty(reason), &quot;&quot;, &quot; - &quot; &amp; reason)}&quot;]">
+            <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message With Each Invoice and It's Status/Reason" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478,211" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[$&quot;{CurrentRow(&quot;InvoiceNo&quot;).ToString} : {status}{If(String.IsNullOrEmpty(reason), &quot;&quot;, &quot; - &quot; &amp; reason)}&quot;]">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -534,27 +538,27 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachRow>
-    <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message with Total Invoices" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="513.6,205.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[$&quot;Processed {invoices.Rows.Count} invoices – READY {readyCount}, HOLD {holdCount}&quot;]">
+    <ui:LogMessage sap2010:Annotation.AnnotationText="Log Message with Total Invoices" DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="514,206" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[$&quot;Processed {invoices.Rows.Count} invoices – READY {readyCount}, HOLD {holdCount}&quot;]">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
-    <awa:WorkbookScope Password="{x:Null}" SheetNames="{x:Null}" sap2010:Annotation.AnnotationText="Create output.xlsx Workbook" DisplayName="Use Workbook" sap:VirtualizedContainerService.HintSize="513.6,424" sap2010:WorkflowViewState.IdRef="WorkbookScope_2" WorkbookPath="[config(&quot;OutputFile&quot;).ToString]">
+    <awa:WorkbookScope Password="{x:Null}" SheetNames="{x:Null}" sap2010:Annotation.AnnotationText="Create output.xlsx Workbook" DisplayName="Save Output in output.xlsx" sap:VirtualizedContainerService.HintSize="514,425" sap2010:WorkflowViewState.IdRef="WorkbookScope_2" WorkbookPath="[config(&quot;OutputFile&quot;).ToString]">
       <awa:WorkbookScope.Body>
         <ActivityAction x:TypeArguments="awac:IWorkbookProcessor">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="awac:IWorkbookProcessor" Name="WorkbookScope" />
           </ActivityAction.Argument>
-          <Sequence sap2010:Annotation.AnnotationText="Save Datafrom Invoices DataTable to Invoices Sheet iIn output.xlsx Workbook" DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,270.4" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <Sequence sap2010:Annotation.AnnotationText="Save Data from Invoices DataTable to Invoices Sheet iIn output.xlsx Workbook" DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,271" sap2010:WorkflowViewState.IdRef="Sequence_6">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <awa:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[invoices]" DisplayName="Write Range" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Invoices" />
+            <awa:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[invoices]" DisplayName="Save in &quot;Invoices&quot; Sheet" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Invoices" />
           </Sequence>
         </ActivityAction>
       </awa:WorkbookScope.Body>
